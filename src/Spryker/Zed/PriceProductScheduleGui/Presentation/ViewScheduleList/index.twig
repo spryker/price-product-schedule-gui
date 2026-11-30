@@ -20,39 +20,44 @@
 
         {% block widget_content %}
             <div class="row">
-                <div class="col-md-6 col-lg-3">
-                    <span><b>{{ 'Import n' | trans }}</b></span><br>
-                    <span>{{ priceProductScheduleList.idPriceProductScheduleList }}</span>
+                <span class="col-2"><b>{{ 'Import n' | trans }}</b></span><br>
+                <span class="col-10">{{ priceProductScheduleList.idPriceProductScheduleList }}</span>
+            </div>
+            <div class="hr-line-dashed"></div>
+            
+            <div class="row">
+                <span class="col-2"><b>{{ 'Name' | trans }}</b></span><br>
+                <span class="col-10">{{ priceProductScheduleList.name }}</span>
+            </div>
+
+            <div class="hr-line-dashed"></div>
+            
+            <div class="row">
+                <div class="row">
+                    <span class="col-2"><b>{{ 'Imported by on the' | trans }}</b></span><br>
+                    <div class="col-10">
+                        {% if(priceProductScheduleList.user) %}
+                            <span>{{ priceProductScheduleList.user.firstName ~ ' ' ~ priceProductScheduleList.user.lastName }}</span>
+                        {% else %}
+                            <span>{{ 'Via data import' | trans }}</span>
+                        {% endif %}
+                        <span>{{ priceProductScheduleList.createdAt }}</span>
+                    </div>
                 </div>
             </div>
+
+            <div class="hr-line-dashed"></div>
+
             <div class="row">
-                <div class="col-md-6 col-lg-3">
-                    <span><b>{{ 'Name' | trans }}</b></span><br>
-                    <span>{{ priceProductScheduleList.name }}</span>
-                </div>
+                <span class="col-2"><b>{{ 'Number of prices' | trans }}</b></span><br>
+                <span class="col-10">{{ priceProductScheduleList.metadata.numberOfPrices | executeFilterIfExists('formatInt', app.locale) }}</span>
             </div>
+
+            <div class="hr-line-dashed"></div>
+            
             <div class="row">
-                <div class="col-md-6 col-lg-3">
-                    <span><b>{{ 'Imported by on the' | trans }}</b></span><br>
-                    {% if(priceProductScheduleList.user) %}
-                        <span>{{ priceProductScheduleList.user.firstName ~ ' ' ~ priceProductScheduleList.user.lastName }}</span>
-                    {% else %}
-                        <span>{{ 'Via data import' | trans }}</span>
-                    {% endif %}
-                    <span>{{ priceProductScheduleList.createdAt }}</span>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 col-lg-3">
-                    <span><b>{{ 'Number of prices' | trans }}</b></span><br>
-                    <span>{{ priceProductScheduleList.metadata.numberOfPrices | executeFilterIfExists('formatInt', app.locale) }}</span>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 col-lg-3">
-                    <span><b>{{ 'Number of products' | trans }}</b></span><br>
-                    <span>{{ priceProductScheduleList.metadata.numberOfProducts | executeFilterIfExists('formatInt', app.locale) }}</span>
-                </div>
+                <span class="col-2"><b>{{ 'Number of products' | trans }}</b></span><br>
+                <span class="col-10">{{ priceProductScheduleList.metadata.numberOfProducts | executeFilterIfExists('formatInt', app.locale) }}</span>
             </div>
         {% endblock %}
 
